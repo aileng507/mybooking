@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歌唱課預約系統</title>
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; text-align: center; }
+        button { background: #00b900; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+        select, input { width: 100%; padding: 10px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h2>🎤 歌唱課一對一預約</h2>
+    <p id="userName">載入中...</p>
+    
+    <label>選擇課程類型：</label>
+    <select id="courseType">
+        <option>一對一歌唱課 (60分鐘)</option>
+        <option>年度表演排練</option>
+    </select>
+
+    <label>選擇預約日期：</label>
+    <input type="date" id="bookDate">
+
+    <button onclick="submitBooking()">送出預約</button>
+
+    <script>
+        // 這裡填入你剛剛複製的 LIFF ID
+        const myLiffId = '2009105187-eygNN2xJ';
+
+        async function main() {
+            await liff.init({ liffId: myLiffId });
+            if (!liff.isLoggedIn()) {
+                liff.login();
+            } else {
+                const profile = await liff.getProfile();
+                document.getElementById('userName').innerText = '你好，' + profile.displayName;
+            }
+        }
+        main();
+
+        function submitBooking() {
+            const course = document.getElementById('courseType').value;
+            const date = document.getElementById('bookDate').value;
+            if (!date) return alert('請選擇日期');
+
+            // 這裡會傳送一則訊息給你的機器人
+            liff.sendMessages([{
+                type: 'text',
+                text: '我要預約：' + course + '\n日期：' + date
+            }]).then(() => {
+                liff.closeWindow();
+            });
+        }
+    </script>
+</body>
+</html>
